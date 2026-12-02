@@ -1,0 +1,44 @@
+<h1>RutaFácil</h1>
+
+<div>
+  <label>Destino <input type="text" [(ngModel)]="destino" /></label>
+  <label>Días <input type="number" [(ngModel)]="dias" /></label>
+  <label>Presupuesto (€) <input type="number" [(ngModel)]="presupuesto" /></label>
+
+  <p>Intereses:</p>
+  @for (interes of interesesDisponibles; track interes) {
+    <label>
+      <input
+        type="checkbox"
+        [checked]="intereses.includes(interes)"
+        (change)="cambiarInteres(interes, $any($event.target).checked)"
+      />
+      {{ interes }}
+    </label>
+  }
+
+  <button (click)="generar()" [disabled]="cargando()">Generar itinerario</button>
+</div>
+
+@if (cargando()) {
+  <p>Generando itinerario...</p>
+}
+
+@if (error()) {
+  <p>{{ error() }}</p>
+}
+
+@if (itinerario(); as it) {
+  <h2>{{ it.destino }}</h2>
+  @for (dia of it.dias; track dia.dia) {
+    <h3>Día {{ dia.dia }} (subtotal: {{ dia.subtotal }} €)</h3>
+    <ul>
+      @for (act of dia.actividades; track act.titulo) {
+        <li><strong>{{ act.momento }}:</strong> {{ act.titulo }} - {{ act.descripcion }} ({{ act.coste_estimado }} €)</li>
+      }
+    </ul>
+  }
+  <p>Total estimado: {{ it.total_estimado }} €</p>
+  @if (it.aviso) { <p>Aviso: {{ it.aviso }}</p> }
+  <p>Consejo: {{ it.consejo }}</p>
+}
