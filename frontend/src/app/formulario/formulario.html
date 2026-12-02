@@ -1,0 +1,48 @@
+<form class="formulario" [formGroup]="form" (ngSubmit)="enviarFormulario()" novalidate>
+  <div class="campo">
+    <label for="destino">Destino</label>
+    <input id="destino" type="text" formControlName="destino" placeholder="Ej: Lisboa" />
+    @if (mostrarError('destino')) {
+      <small class="mensaje-error">El destino debe tener entre 2 y 80 caracteres.</small>
+    }
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <label for="dias">Días (1 a 7)</label>
+      <input id="dias" type="number" formControlName="dias" />
+      @if (mostrarError('dias')) {
+        <small class="mensaje-error">Introduce un número entero entre 1 y 7.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="presupuesto">Presupuesto para actividades y comidas (€)</label>
+      <input id="presupuesto" type="number" formControlName="presupuesto" />
+      @if (mostrarError('presupuesto')) {
+        <small class="mensaje-error">El presupuesto debe estar entre 50 y 100000 €.</small>
+      }
+    </div>
+  </div>
+
+  <fieldset class="campo">
+    <legend>Intereses</legend>
+    <div class="intereses">
+      @for (interes of interesesDisponibles; track interes) {
+        <label class="interes">
+          <input
+            type="checkbox"
+            [checked]="estaMarcado(interes)"
+            (change)="cambiarInteres(interes, $any($event.target).checked)"
+          />
+          {{ interes }}
+        </label>
+      }
+    </div>
+    @if (mostrarError('intereses')) {
+      <small class="mensaje-error">Selecciona al menos un interés.</small>
+    }
+  </fieldset>
+
+  <button type="submit" [disabled]="cargando() || form.invalid">Generar itinerario</button>
+</form>

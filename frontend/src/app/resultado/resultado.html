@@ -1,0 +1,38 @@
+<section class="resultado">
+  <h2>Tu itinerario en {{ itinerario().destino }}</h2>
+
+  <div class="dias">
+    @for (dia of itinerario().dias; track dia.dia) {
+      <article class="tarjeta">
+        <header class="tarjeta-cabecera">
+          <h3>Día {{ dia.dia }}</h3>
+          <span class="subtotal">{{ dia.subtotal }} €</span>
+        </header>
+        <ul class="actividades">
+          @for (act of dia.actividades; track act.titulo) {
+            <li class="actividad">
+              <span class="momento">{{ act.momento }}</span>
+              <div class="detalle">
+                <strong>{{ act.titulo }}</strong>
+                <p>{{ act.descripcion }}</p>
+              </div>
+              <span class="coste">{{ act.coste_estimado }} €</span>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+
+  <div class="total">
+    <span>Total estimado</span>
+    <strong>{{ itinerario().total_estimado }} €</strong>
+  </div>
+
+  @if (itinerario().aviso) {
+    <p class="aviso">{{ itinerario().aviso }}</p>
+  }
+  @if (itinerario().consejo) {
+    <p class="consejo">Consejo: {{ itinerario().consejo }}</p>
+  }
+</section>
