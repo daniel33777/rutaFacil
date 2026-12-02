@@ -1,1 +1,83 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f0f4f9;
+  color: #1a202c;
+  line-height: 1.5;
+}
+
+.cabecera {
+  background: linear-gradient(135deg, #1f6feb, #14b8a6);
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.cabecera p {
+  margin: 0.4rem 0 0;
+  opacity: 0.95;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.estado {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.estado.carga {
+  background: #e8f0fe;
+  color: #174ea6;
+}
+
+.estado.error {
+  background: #fdecea;
+  color: #8e1b1b;
+  justify-content: space-between;
+}
+
+.estado.error p {
+  margin: 0;
+}
+
+.estado.error button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #c62828;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid #b6cdf5;
+  border-top-color: #1f6feb;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
