@@ -11,10 +11,10 @@ app.use(cors({ origin: "http://localhost:4200" }));
 app.use(express.json());
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-// Comprueba en Google AI Studio qué modelos ofrece la capa gratuita y ajusta GEMINI_MODEL en el .env
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
-// Devuelve un mensaje de error si los datos no son válidos, o null si todo está bien.
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+
 function validar(body) {
   const { destino, dias, presupuesto, intereses } = body ?? {};
   if (typeof destino !== "string" || destino.trim().length < 2 || destino.trim().length > 80) {
